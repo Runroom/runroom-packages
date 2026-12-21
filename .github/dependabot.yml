@@ -1,0 +1,66 @@
+# Managed by policy-enforcer (https://github.com/Runroom/policy-enforcer).
+# Do not edit by hand: changes are overwritten. Request changes in policy-enforcer.
+version: 2
+# prettier-ignore
+updates:
+  - package-ecosystem: npm
+    directories:
+      - "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      security-production:
+        applies-to: security-updates
+        dependency-type: production
+        patterns: ["*"]
+      security-development:
+        applies-to: security-updates
+        dependency-type: development
+        patterns: ["*"]
+    commit-message:
+      prefix: build
+
+  - package-ecosystem: composer
+    directories:
+      - "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      security-production:
+        applies-to: security-updates
+        dependency-type: production
+        patterns: ["*"]
+      security-development:
+        applies-to: security-updates
+        dependency-type: development
+        patterns: ["*"]
+    commit-message:
+      prefix: build
+
+  - package-ecosystem: docker
+    directories:
+      - "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+    commit-message:
+      prefix: build
+
+  - package-ecosystem: github-actions
+    directories:
+      - "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
