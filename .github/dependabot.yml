@@ -1,6 +1,7 @@
 # Managed by policy-enforcer (https://github.com/Runroom/policy-enforcer).
 # Do not edit by hand: changes are overwritten. Request changes in policy-enforcer.
 version: 2
+# prettier-ignore
 updates:
   - package-ecosystem: npm
     directories:
